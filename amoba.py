@@ -18,3 +18,21 @@ def tabla_kirajzolasa(tabla):  # Kirajzolja a táblát sorszámokkal a konzolra.
 
 
 
+def lepes_bekerese(tabla, jatekos):  # Bekéri és ellenőrzi az aktuális játékos lépését.
+    meret = len(tabla)  # A tábla felső határa a tartományellenőrzéshez.
+    while True:  # Addig ismétel, amíg érvényes, szabad mezőt nem ad meg.
+        try:  # Elkapja a hibás (nem szám) bemeneteket.
+            bejovo = input(f"'{jatekos}' lépése (sor oszlop, pl. 0 1): ")  # Bekéri a koordinátákat egy sorban.
+            sor, oszlop = map(int, bejovo.split())  # Szétválasztja a szöveget, és két egésszé alakítja.
+            if 0 <= sor < meret and 0 <= oszlop < meret:  # Ellenőrzi, hogy a táblán belül van-e.
+                if tabla[sor][oszlop] == " ":  # Ellenőrzi, hogy üres-e a kiválasztott mező.
+                    tabla[sor][oszlop] = jatekos  # Beírja a játékos jelét ('X' vagy 'O') a táblába.
+                    break  # Kilép a ciklusból, mert a lépés érvényes volt.
+                print("⚠️ Ez a mező már foglalt!")  # Figyelmeztetés foglalt mező esetén.
+            else:  # Ha a számok kívül esnek az érvényes tartományon.
+                print(f"⚠️ 0 és {meret - 1} közötti számokat adj meg!")  # Figyelmeztetés tartományhibánál.
+        except ValueError:  # Ha nem két egész számot adott meg.
+            print("⚠️ Érvénytelen formátum! Példa: 1 2")  # Segítő hibaüzenet.
+
+
+
