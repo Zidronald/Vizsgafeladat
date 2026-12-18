@@ -7,7 +7,7 @@ Egyszerű, konzolban futó, kétjátékos (`X` és `O`) Python amőba játék, �
 - `amoba_4x4.py` — 4×4-es változat (`MERET = 4`, `0..3` koordináták, dinamikus kirajzolás, 4 egyforma jel szükséges a győzelemhez).
 
 ## Futtatás
-```bash
+```cmd
 python amoba.py
 python amoba_4x4.py
 
@@ -18,4 +18,3 @@ lepes_bekerese() (tartomány- és foglaltságellenőrzéssel)
 kovetkezo_jatekos()
 nyertes_ellenorzes() és dontetlen_ellenorzes()
 jatek() főciklus és if __name__ == "__main__": belépési pont
-
