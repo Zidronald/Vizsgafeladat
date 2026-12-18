@@ -65,3 +65,23 @@ def dontetlen_ellenorzes(tabla):  # Ellenőrzi, hogy megtelt-e a tábla (döntet
 
 
 
+def jatek():  # A 3x3-as amőba játék főciklusa.
+    tabla = tabla_letrehozasa()  # Létrehozza az üres játéktáblát.
+    jatekos = "X"  # Az 'X' játékos kezd.
+    print("🎮 Amőba 3x3 játék indult!")  # Üdvözlő üzenet.
+    while True:  # Addig fut, amíg valaki nem nyer vagy döntetlen nem lesz.
+        tabla_kirajzolasa(tabla)  # Kirajzolja a tábla aktuális állását.
+        lepes_bekerese(tabla, jatekos)  # Bekéri és beírja az aktuális játékos lépését.
+        if nyertes_ellenorzes(tabla, jatekos):  # Megnézi, nyert-e az aktuális játékos.
+            tabla_kirajzolasa(tabla)  # Megmutatja a győztes táblát.
+            print(f"🏆 Gratulálunk, '{jatekos}' nyert!")  # Kiírja a győztest.
+            break  # Kilép a játékból.
+        if dontetlen_ellenorzes(tabla):  # Megnézi, betelt-e a tábla nyertes nélkül.
+            tabla_kirajzolasa(tabla)  # Megmutatja a teli táblát.
+            print("🤝 Döntetlen!")  # Kiírja a döntetlent.
+            break  # Kilép a játékból.
+        jatekos = kovetkezo_jatekos(jatekos)  # Átvált a másik játékosra.
+
+
+if __name__ == "__main__":  # Csak közvetlen futtatáskor indítja el a játékot.
+    jatek()  # Elindítja az amőba játékot.
