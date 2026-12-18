@@ -15,7 +15,7 @@ python amoba_4x4.py
 ## Felépítés
 1. MERET konstans és tabla_letrehozasa()
 2. tabla_kirajzolasa()
-3 .lepes_bekerese() (tartomány- és foglaltságellenőrzéssel)
+3. lepes_bekerese() (tartomány- és foglaltságellenőrzéssel)
 4. kovetkezo_jatekos()
 5. nyertes_ellenorzes() és dontetlen_ellenorzes()
 6. jatek() főciklus és if __name__ == "__main__": belépési pont
