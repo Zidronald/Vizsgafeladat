@@ -36,3 +36,8 @@ def lepes_bekerese(tabla, jatekos):  # Bekéri és ellenőrzi az aktuális ját�
 
 
 
+def kovetkezo_jatekos(jatekos):  # Meghatározza, ki következik a következő körben.
+    return "O" if jatekos == "X" else "X"  # Ha 'X' volt, 'O' lesz; ha 'O' volt, 'X' lesz.
+
+
+
