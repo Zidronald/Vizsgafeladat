@@ -41,3 +41,27 @@ def kovetkezo_jatekos(jatekos):  # Meghatározza, ki következik a következő k
 
 
 
+def nyertes_ellenorzes(tabla, jatekos):  # Ellenőrzi, hogy a megadott játékos nyert-e.
+    meret = len(tabla)  # A tábla mérete.
+    for i in range(meret):  # Végigmegy a sor- és oszlopindexeken.
+        if all(tabla[i][j] == jatekos for j in range(meret)):  # Sor ellenőrzése: mindegyik mező a játékosé?
+            return True  # Ha igen, győzelem.
+        if all(tabla[j][i] == jatekos for j in range(meret)):  # Oszlop ellenőrzése: mindegyik mező a játékosé?
+            return True  # Ha igen, győzelem.
+    if all(tabla[i][i] == jatekos for i in range(meret)):  # Főátló ellenőrzése.
+        return True  # Ha igen, győzelem.
+    if all(tabla[i][meret - 1 - i] == jatekos for i in range(meret)):  # Mellékátló ellenőrzése.
+        return True  # Ha igen, győzelem.
+    return False  # Ha egyik irányban sincs meg a teljes sorozat.
+
+
+def dontetlen_ellenorzes(tabla):  # Ellenőrzi, hogy megtelt-e a tábla (döntetlen).
+    meret = len(tabla)  # A tábla mérete.
+    return all(  # Igaz, ha a táblán egyetlen üres mező sem maradt.
+        tabla[sor][oszlop] != " "  # Vizsgálja, hogy nem szóköz-e az adott mező.
+        for sor in range(meret)  # Végigmegy a sorokon.
+        for oszlop in range(meret)  # Végigmegy az oszlopokon.
+    )
+
+
+
